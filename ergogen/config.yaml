@@ -56,6 +56,10 @@ points:
           key.stagger: 5
       rows:
         cluster:
+  rotate: -5
+  mirror: &mirror
+    ref: matrix_inner_num
+    distance: 6kx
 outlines:
 pcbs:
 cases:
