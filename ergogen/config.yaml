@@ -1,10 +1,12 @@
 meta:
   engine: 4.1.0
 units:
-  kx: u
-  ky: u
-  px: kx+2
-  py: ky+2
+  $default_width: cx
+  $default_height: cy
+  kx: cx
+  ky: cy
+  px: kx+4
+  py: ky+4
 points:
   zones:
     matrix:
@@ -15,25 +17,25 @@ points:
         outer:
           rows.mod.skip: true
         pinky:
-          key.splay: -1.5
+          key.splay: -0.5
           rows.mod.skip: true
         ring:
           key.stagger: 6.5
-          key.splay: -1.2
+          key.splay: -0.5
         middle:
           key.stagger: 3.5
-          key.splay: -1
+          key.splay: -0.5
         index:
           key.stagger: -3.5
           key.splay: -0.5
         inner:
           key.stagger: -3.5
-          key.splay: -0.25
+          key.splay: -0.5
         extra:
           rows.num.skip: true
           rows.bottom.skip: true
           rows.mod.skip: true
-          key.rotate: -1.4
+          key.rotate: 0
       rows:
         mod:
         bottom:
@@ -56,10 +58,46 @@ points:
           key.stagger: 5
       rows:
         cluster:
-  rotate: -5
-  mirror: &mirror
-    ref: matrix_inner_num
-    distance: 6kx
+  rotate: -10
 outlines:
+  raw:
+    - what: rectangle
+      where: true
+      size: [px,py]
+  keys:
+    - what: rectangle
+      where: true
+      size: [kx-0.5,ky-0.5]
+  board:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer_num
+          shift: [-0.6px,0.6py]
+        - ref: matrix_pinky_num
+          shift: [-0.2px,0.7py]
+        - ref: matrix_ring_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_middle_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_inner_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_extra_top
+          shift: [0.5px,0.5py]
+        - ref: thumb_space_cluster
+          shift: [1.25px,-0.6py]
+        - ref: thumb_space_cluster
+          shift: [-0.8px,-0.6py]
+        - ref: matrix_ring_mod
+          shift: [0,-0.6py]
+        - ref: matrix_outer_bottom
+          shift: [-0.6px,-0.6py]
+      fillet: 10
+  combo:
+    - name: board
+    - operation: subtract
+      name: keys
 pcbs:
 cases:
